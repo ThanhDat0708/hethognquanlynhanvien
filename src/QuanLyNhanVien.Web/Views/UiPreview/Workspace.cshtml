@@ -1,0 +1,27 @@
+@model string
+@{
+    var isAdmin = Model == "admin";
+    Layout = isAdmin ? "_AdminLayout" : "_EmployeeLayout";
+    ViewData["Title"] = "Tổng quan";
+    var components = $"/ui/{Model}/components";
+}
+<section class="workspace-intro">
+    <div>
+        <p class="eyebrow">@(isAdmin ? "Không gian quản trị" : "Không gian cá nhân")</p>
+        <h1>@(isAdmin ? "Khu vực quản trị" : "Khu vực nhân viên")</h1>
+        <p>@(isAdmin ? "Xem bố cục điều hướng dành cho người quản lý nhân sự."
+            : "Xem bố cục dùng cho hồ sơ và các công việc cá nhân.")</p>
+        <a class="button" href="@components">Mở bộ thành phần <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="workspace-art" aria-hidden="true">
+        <div class="mini-window"><i></i><i></i><i></i></div>
+    </div>
+</section>
+<section class="workspace-section" aria-labelledby="examples-title">
+    <h2 id="examples-title">Kiểm tra giao diện</h2>
+    <div class="preview-grid">
+        <a class="preview-card" href="@components"><strong>Bảng và biểu mẫu</strong><span>Tìm kiếm thành phần và thử xóa bộ lọc.</span><b aria-hidden="true">↗</b></a>
+        <a class="preview-card" href="@components?state=loading"><strong>Đang tải</strong><span>Xem cách giao diện báo tiến trình.</span><b aria-hidden="true">↗</b></a>
+        <a class="preview-card" href="@components?state=error"><strong>Thông báo lỗi</strong><span>Xem cách hiển thị lỗi và quay lại danh sách.</span><b aria-hidden="true">↗</b></a>
+    </div>
+</section>

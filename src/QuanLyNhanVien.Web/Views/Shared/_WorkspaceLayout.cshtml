@@ -1,0 +1,10 @@
+@{
+    Layout = "_Document";
+}
+<div class="workspace-shell">
+    <partial name="_WorkspaceHeader" />
+    <partial name="_WorkspaceSidebar" />
+    <main id="main-content" tabindex="-1" class="workspace-main">
+        @RenderBody()
+    </main>
+</div>

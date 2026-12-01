@@ -1,0 +1,110 @@
+@using QuanLyNhanVien.Web.Services
+@model OrganizationList
+@{
+    Layout = "_AdminLayout";
+    ViewData["IsPortal"] = true;
+    var department = OrganizationService.IsDepartment(Model.Catalog);
+    var title = department ? "Phòng ban" : "Chức vụ";
+    ViewData["Title"] = title;
+    var active = Model.Active?.ToString().ToLowerInvariant();
+}
+<div class="catalog-heading">
+    <div>
+        <h1>@title</h1>
+        <p>@(department ? "Quản lý cơ cấu phòng ban và trưởng phòng." : "Quản lý chức vụ và mức phụ cấp mặc định.")</p>
+    </div>
+    <a class="button" asp-action="Create" asp-route-catalog="@Model.Catalog">Thêm @(title.ToLowerInvariant())</a>
+</div>
+
+@if (TempData["OrganizationNotice"] is string notice)
+{
+    <partial name="_Toast" model="notice" />
+}
+
+<section class="surface" aria-labelledby="catalog-results">
+    <h2 id="catalog-results">Danh sách @title.ToLowerInvariant()</h2>
+    <form class="filter-form catalog-filter" asp-action="Index" asp-route-catalog="@Model.Catalog" method="get" data-loading-form>
+        <div class="field">
+            <label for="query">Tìm theo mã hoặc tên</label>
+            <input id="query" name="q" type="search" value="@Model.Search" maxlength="100">
+            @if (ViewData.ModelState["q"]?.Errors.FirstOrDefault() is { } error)
+            {
+                <p class="field-error" role="alert">@error.ErrorMessage</p>
+            }
+        </div>
+        <div class="field">
+            <label for="active">Trạng thái</label>
+            <select id="active" name="active">
+                <option value="" selected="@(!Model.Active.HasValue)">Tất cả</option>
+                <option value="true" selected="@(Model.Active == true)">Đang hoạt động</option>
+                <option value="false" selected="@(Model.Active == false)">Ngừng hoạt động</option>
+            </select>
+        </div>
+        <div class="actions filter-actions">
+            <button class="button button-outline" type="submit">Lọc danh sách</button>
+            @if (Model.Search.Length > 0 || Model.Active.HasValue)
+            {
+                <a class="text-link" asp-action="Index" asp-route-catalog="@Model.Catalog">Xóa bộ lọc</a>
+            }
+        </div>
+    </form>
+    <p class="loading-feedback" role="status" data-loading-feedback hidden>Đang tải danh sách…</p>
+
+    @if (Model.Rows.Count == 0)
+    {
+        <partial name="_UiState" model='@(new UiStateViewModel("empty", "Không có kết quả", "Thử thay đổi từ khóa hoặc bộ lọc."))' />
+    }
+    else
+    {
+        <p class="table-hint" id="catalog-table-hint">Cuộn ngang để xem đủ các cột và thao tác.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Danh sách @title.ToLowerInvariant()" aria-describedby="catalog-table-hint">
+            <table class="catalog-table">
+                <caption class="visually-hidden">Danh sách @title.ToLowerInvariant()</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Mã</th>
+                        <th scope="col">Tên</th>
+                        <th scope="col">@(department ? "Trưởng phòng" : "Phụ cấp mặc định (VND)")</th>
+                        <th scope="col">Trạng thái</th>
+                        <th scope="col">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var row in Model.Rows)
+                {
+                    <tr>
+                        <th scope="row">@row.Code</th>
+                        <td>@row.Name</td>
+                        <td>@(department ? row.Manager ?? "Chưa bổ nhiệm" : row.DefaultAllowance?.ToString("N2", System.Globalization.CultureInfo.GetCultureInfo("vi-VN")))</td>
+                        <td><span class="tag @(row.IsActive ? "" : "tag-inactive")">@(row.IsActive ? "Đang hoạt động" : "Ngừng hoạt động")</span></td>
+                        <td>
+                            <div class="row-actions">
+                                <a class="text-link" asp-action="Edit" asp-route-catalog="@Model.Catalog" asp-route-id="@row.Id" aria-label="Sửa @row.Code">Sửa</a>
+                                <a class="text-link delete-link" asp-action="ConfirmDelete" asp-route-catalog="@Model.Catalog" asp-route-id="@row.Id" aria-label="Xóa @row.Code">Xóa</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+        <div class="catalog-footer">
+            <p>@Model.Total mục · Trang @Model.Page/@Model.Pages</p>
+            @if (Model.Pages > 1)
+            {
+                <nav class="actions" aria-label="Phân trang">
+                    @if (Model.Page > 1)
+                    {
+                        <a class="button button-outline" asp-action="Index" asp-route-catalog="@Model.Catalog"
+                           asp-route-page="@(Model.Page - 1)" asp-route-q="@Model.Search" asp-route-active="@active">Trang trước</a>
+                    }
+                    @if (Model.Page < Model.Pages)
+                    {
+                        <a class="button button-outline" asp-action="Index" asp-route-catalog="@Model.Catalog"
+                           asp-route-page="@(Model.Page + 1)" asp-route-q="@Model.Search" asp-route-active="@active">Trang sau</a>
+                    }
+                </nav>
+            }
+        </div>
+    }
+</section>

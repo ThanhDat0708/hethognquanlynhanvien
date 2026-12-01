@@ -1,0 +1,44 @@
+@model ComponentPreviewViewModel
+@{
+    Layout = Model.Area == "admin" ? "_AdminLayout" : "_EmployeeLayout";
+    ViewData["Title"] = "Thành phần";
+    var path = $"/ui/{Model.Area}/components";
+}
+<div class="page-heading">
+    <p class="eyebrow">Xem trước giao diện</p>
+    <h1>Bộ thành phần</h1>
+    <p>Kiểm tra cách bảng, biểu mẫu và phản hồi hoạt động trong bố cục này.</p>
+</div>
+
+@if (Model.Reset)
+{
+    <partial name="_Toast" model='@("Đã xóa bộ lọc.")' />
+}
+
+<section class="surface" aria-labelledby="catalog-heading">
+    <h2 id="catalog-heading">Danh sách thành phần</h2>
+    <partial name="_ComponentFilterForm" model="Model" />
+
+    @if (Model.State == "loading")
+    {
+        <partial name="_UiState" model='@(new UiStateViewModel("loading", "Đang tải dữ liệu…", "Ví dụ trạng thái đang tải."))' />
+        <a class="text-link state-back" href="@path">Xem danh sách</a>
+    }
+    else if (Model.State == "error")
+    {
+        <partial name="_UiState" model='@(new UiStateViewModel("error", "Không tải được dữ liệu", "Ví dụ lỗi kết nối. Trong màn hình thật, hãy thử tải lại danh sách."))' />
+        <a class="text-link state-back" href="@path">Tải lại danh sách</a>
+    }
+    else if (Model.ValidationError)
+    {
+        <partial name="_UiState" model='@(new UiStateViewModel("empty", "Chưa thể tìm kiếm", "Sửa nội dung tìm kiếm rồi gửi lại."))' />
+    }
+    else if (Model.Examples.Count == 0)
+    {
+        <partial name="_UiState" model='@(new UiStateViewModel("empty", "Không có kết quả", "Thử tên thành phần hoặc nhóm khác."))' />
+    }
+    else
+    {
+        <partial name="_ComponentTable" model="Model.Examples" />
+    }
+</section>

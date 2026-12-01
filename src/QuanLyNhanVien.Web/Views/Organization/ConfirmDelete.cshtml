@@ -1,0 +1,30 @@
+@using QuanLyNhanVien.Web.Services
+@model OrganizationDelete
+@{
+    Layout = "_AdminLayout";
+    ViewData["IsPortal"] = true;
+    var item = OrganizationService.IsDepartment(Model.Catalog) ? "phòng ban" : "chức vụ";
+    var title = $"Xóa {item}";
+    ViewData["Title"] = title;
+    var canDelete = ViewData.ModelState.IsValid;
+}
+<section class="surface catalog-editor" aria-labelledby="delete-title">
+    <h1 id="delete-title">@title</h1>
+    <p><strong>@Model.Row.Code</strong> · @Model.Row.Name</p>
+    @if (canDelete)
+    {
+        <p>Thao tác xóa sẽ loại mục này khỏi danh mục.</p>
+        <form class="actions" asp-action="Delete" asp-route-catalog="@Model.Catalog" asp-route-id="@Model.Row.Id" method="post">
+            <button class="button button-danger" type="submit">Xác nhận xóa</button>
+            <a class="button button-outline" asp-action="Index" asp-route-catalog="@Model.Catalog">Hủy</a>
+        </form>
+    }
+    else
+    {
+        <div asp-validation-summary="ModelOnly" class="field-error" role="alert"></div>
+        <div class="actions">
+            <a class="button" asp-action="Edit" asp-route-catalog="@Model.Catalog" asp-route-id="@Model.Row.Id">Sửa trạng thái</a>
+            <a class="button button-outline" asp-action="Index" asp-route-catalog="@Model.Catalog">Về danh sách</a>
+        </div>
+    }
+</section>

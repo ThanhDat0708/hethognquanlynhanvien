@@ -1,0 +1,50 @@
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+<section class="public-hero">
+    <div class="hero-copy">
+        <h1>Hệ thống quản lý nhân viên</h1>
+        <p>Nền tảng quản lý hồ sơ nhân sự, chấm công và tuyển dụng.</p>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a class="button" href="/tai-khoan">Vào khu vực của bạn <span aria-hidden="true">→</span></a>
+        }
+        else
+        {
+            <a class="button" href="/dang-nhap">Đăng nhập <span aria-hidden="true">→</span></a>
+        }
+        <environment include="Development">
+            <a class="button button-outline" href="#khu-vuc">Xem bố cục <span aria-hidden="true">↓</span></a>
+        </environment>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+        <div class="hero-orbit"></div>
+        <div class="hero-window">
+            <div class="hero-window-bar"><i></i><i></i><i></i></div>
+            <div class="hero-window-body">
+                <div class="hero-window-menu"><i></i><i></i><i></i></div>
+                <div class="hero-window-content"><i></i><div><i></i><i></i><i></i></div><i></i></div>
+            </div>
+        </div>
+        <div class="hero-chip hero-chip-top"><i></i><i></i><i></i></div>
+        <div class="hero-chip hero-chip-bottom"><i></i><i></i><i></i></div>
+    </div>
+</section>
+
+<environment include="Development">
+    <section class="public-previews" id="khu-vuc" aria-labelledby="areas-title">
+        <h2 id="areas-title">Bố cục theo khu vực</h2>
+        <div class="preview-grid">
+            <a class="preview-card" href="/ui/admin">
+                <strong>Quản trị</strong>
+                <span>Khung quản lý nhân sự và vận hành.</span>
+                <b aria-hidden="true">↗</b>
+            </a>
+            <a class="preview-card" href="/ui/employee">
+                <strong>Nhân viên</strong>
+                <span>Khung làm việc cá nhân của nhân viên.</span>
+                <b aria-hidden="true">↗</b>
+            </a>
+        </div>
+    </section>
+</environment>

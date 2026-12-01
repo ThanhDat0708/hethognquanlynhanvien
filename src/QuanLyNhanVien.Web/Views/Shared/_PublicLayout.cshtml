@@ -1,0 +1,15 @@
+@{
+    Layout = "_Document";
+}
+<header class="public-header">
+    <div class="public-width header-inner">
+        <partial name="_Brand" />
+        <nav class="account-nav" aria-label="Tài khoản">
+            <partial name="_AccountNavigation" />
+        </nav>
+    </div>
+</header>
+<main id="main-content" tabindex="-1" class="public-width public-main">
+    @RenderBody()
+</main>
+<footer class="public-width public-footer">Hệ thống quản lý nhân viên</footer>

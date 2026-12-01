@@ -1,0 +1,16 @@
+<header class="workspace-header">
+    <button class="button button-outline mobile-menu" type="button" data-menu aria-expanded="false" aria-controls="workspace-sidebar" hidden>
+        <span class="menu-lines" aria-hidden="true"></span> Menu
+    </button>
+    <span class="workspace-location">@ViewData["AreaName"] <span aria-hidden="true">/</span> @ViewData["Title"]</span>
+    @if (ViewData["IsPortal"] is true)
+    {
+        <nav class="account-nav" aria-label="Tài khoản">
+            <partial name="_AccountNavigation" />
+        </nav>
+    }
+    else
+    {
+        <a class="text-link" href="/">Trang chủ <span aria-hidden="true">↗</span></a>
+    }
+</header>

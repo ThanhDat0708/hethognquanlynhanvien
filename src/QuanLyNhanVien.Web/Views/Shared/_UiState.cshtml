@@ -1,0 +1,9 @@
+@model UiStateViewModel
+<div class="ui-state" role="@(Model.Kind == "error" ? "alert" : "status")">
+    @if (Model.Kind == "loading")
+    {
+        <span class="spinner" aria-hidden="true"></span>
+    }
+    <strong>@Model.Title</strong>
+    <p>@Model.Description</p>
+</div>

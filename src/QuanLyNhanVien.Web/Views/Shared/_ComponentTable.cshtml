@@ -1,0 +1,18 @@
+@model IReadOnlyList<ComponentExample>
+<p class="table-hint" id="table-hint">Cuộn ngang để xem đủ các cột.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Bảng thành phần giao diện" aria-describedby="table-hint">
+    <table>
+        <caption class="visually-hidden">Danh sách thành phần giao diện</caption>
+        <thead><tr><th scope="col">Thành phần</th><th scope="col">Nhóm</th><th scope="col">Mô tả</th></tr></thead>
+        <tbody>
+        @foreach (var example in Model)
+        {
+            <tr>
+                <th scope="row">@example.Name</th>
+                <td><span class="tag">@example.Category</span></td>
+                <td>@example.Description</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

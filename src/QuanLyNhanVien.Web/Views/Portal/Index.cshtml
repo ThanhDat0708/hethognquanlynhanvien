@@ -1,0 +1,13 @@
+@model PortalViewModel
+@{
+    Layout = Model.Layout;
+    ViewData["Title"] = Model.Title;
+    ViewData["IsPortal"] = true;
+}
+<section class="workspace-intro portal-intro">
+    <div>
+        <h1>@Model.Title</h1>
+        <p>Xin chào, @(Model.FullName ?? Model.Username).</p>
+        <a class="button" href="/tai-khoan/doi-mat-khau">Đổi mật khẩu</a>
+    </div>
+</section>

@@ -1,0 +1,20 @@
+@model LoginForm
+@{ ViewData["Title"] = "Đăng nhập"; }
+<section class="surface account-panel" aria-labelledby="login-title">
+    <h1 id="login-title">Đăng nhập</h1>
+    <form class="account-form" asp-controller="Account" asp-action="Login" method="post">
+        <div asp-validation-summary="ModelOnly" class="field-error"></div>
+        <div class="field">
+            <label asp-for="Username"></label>
+            <input asp-for="Username" autocomplete="username" required maxlength="100" aria-describedby="username-error">
+            <span asp-validation-for="Username" id="username-error" class="field-error"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Password"></label>
+            <input asp-for="Password" type="password" autocomplete="current-password" required maxlength="128" aria-describedby="password-error">
+            <span asp-validation-for="Password" id="password-error" class="field-error"></span>
+        </div>
+        <button class="button" type="submit">Đăng nhập</button>
+    </form>
+    <p>Chưa có tài khoản ứng viên? <a href="/dang-ky">Đăng ký</a></p>
+</section>

@@ -1,0 +1,68 @@
+@using QuanLyNhanVien.Web.Services
+@model OrganizationEdit
+@{
+    Layout = "_AdminLayout";
+    ViewData["IsPortal"] = true;
+    var department = OrganizationService.IsDepartment(Model.Catalog);
+    var item = department ? "phòng ban" : "chức vụ";
+    var title = Model.Id.HasValue ? $"Sửa {item}" : $"Thêm {item}";
+    ViewData["Title"] = title;
+    var action = Model.Id.HasValue ? "Edit" : "Create";
+}
+<section class="surface catalog-editor" aria-labelledby="edit-title">
+    <h1 id="edit-title">@title</h1>
+    <form class="account-form" asp-action="@action" asp-route-catalog="@Model.Catalog" asp-route-id="@Model.Id" method="post">
+        <div asp-validation-summary="ModelOnly" class="field-error" role="alert"></div>
+        <div class="field">
+            <label asp-for="Form.Code"></label>
+            <input asp-for="Form.Code" required maxlength="32" aria-describedby="code-error">
+            <span asp-validation-for="Form.Code" id="code-error" class="field-error"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Form.Name"></label>
+            <input asp-for="Form.Name" required maxlength="150" aria-describedby="name-error">
+            <span asp-validation-for="Form.Name" id="name-error" class="field-error"></span>
+        </div>
+        @if (department)
+        {
+            @if (Model.Id.HasValue)
+            {
+                <div class="field">
+                    <label asp-for="Form.ManagerEmployeeId"></label>
+                    <select asp-for="Form.ManagerEmployeeId" aria-describedby="manager-help manager-error">
+                        <option value="">Chưa bổ nhiệm</option>
+                        @foreach (var manager in Model.Managers)
+                        {
+                            <option value="@manager.Id">@manager.Label</option>
+                        }
+                    </select>
+                    <p id="manager-help" class="field-help">Danh sách chỉ gồm nhân viên thuộc phòng ban này.</p>
+                    <span asp-validation-for="Form.ManagerEmployeeId" id="manager-error" class="field-error"></span>
+                </div>
+            }
+            else
+            {
+                <p class="field-help">Có thể bổ nhiệm trưởng phòng sau khi phòng ban có nhân viên.</p>
+                <span asp-validation-for="Form.ManagerEmployeeId" class="field-error"></span>
+            }
+        }
+        else
+        {
+            <div class="field">
+                <label asp-for="Form.DefaultAllowance">Phụ cấp mặc định (VND)</label>
+                <input asp-for="Form.DefaultAllowance" inputmode="decimal" required maxlength="21"
+                       aria-describedby="allowance-help allowance-error">
+                <p id="allowance-help" class="field-help">Nhập số tiền không âm, tối đa hai chữ số thập phân. Ví dụ 150000,50.</p>
+                <span asp-validation-for="Form.DefaultAllowance" id="allowance-error" class="field-error"></span>
+            </div>
+        }
+        <label class="checkbox-field">
+            <input asp-for="Form.IsActive">
+            <span>Đang hoạt động</span>
+        </label>
+        <div class="actions">
+            <button class="button" type="submit">@(Model.Id.HasValue ? "Lưu thay đổi" : "Tạo mới")</button>
+            <a class="button button-outline" asp-action="Index" asp-route-catalog="@Model.Catalog">Hủy</a>
+        </div>
+    </form>
+</section>

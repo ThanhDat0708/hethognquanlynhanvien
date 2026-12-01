@@ -1,0 +1,26 @@
+@model ComponentPreviewViewModel
+@{
+    var path = $"/ui/{Model.Area}/components";
+}
+<form class="filter-form" method="get" action="@path" data-loading-form>
+    <div class="field">
+        <label for="query">Tìm theo tên hoặc nhóm</label>
+        <input id="query" name="q" type="search" value="@Model.Search" maxlength="60"
+               aria-describedby="@(Model.ValidationError ? "query-error" : "query-help")"
+               aria-invalid="@(Model.ValidationError ? "true" : null)">
+        @if (Model.ValidationError)
+        {
+            <p class="field-error" id="query-error" role="alert">Nhập tối đa 60 ký tự.</p>
+        }
+        else
+        {
+            <p class="field-help" id="query-help">Ví dụ: Biểu mẫu</p>
+        }
+    </div>
+    <div class="actions filter-actions">
+        <button class="button" type="submit">Tìm kiếm</button>
+        <a class="button button-outline" href="@(path)?reset=true" data-dialog-open="reset-filters">Xóa bộ lọc</a>
+    </div>
+</form>
+<p class="loading-feedback" role="status" data-loading-feedback hidden>Đang tải kết quả…</p>
+<partial name="_ResetDialog" />

@@ -1,0 +1,19 @@
+@model int
+@{
+    ViewData["Title"] = "Lỗi";
+    var (title, description) = Model switch
+    {
+        403 => ("Bạn không có quyền truy cập", "Quay về trang chủ hoặc mở khu vực dành cho tài khoản của bạn."),
+        404 => ("Không tìm thấy trang", "Kiểm tra lại địa chỉ bạn vừa mở."),
+        429 => ("Bạn đã gửi quá nhiều yêu cầu", "Vui lòng đợi một phút rồi thử lại."),
+        _ => ("Không thể hoàn tất yêu cầu", "Vui lòng thử lại hoặc quay về trang chủ.")
+    };
+}
+<section class="surface error-page">
+    <p class="eyebrow">Lỗi @Model</p>
+    <h1>@title</h1>
+    <p>@description</p>
+    <a class="button" href="@(Model == 403 && User.Identity?.IsAuthenticated == true ? "/tai-khoan" : "/")">
+        @(Model == 403 && User.Identity?.IsAuthenticated == true ? "Về khu vực tài khoản" : "Quay về trang chủ")
+    </a>
+</section>

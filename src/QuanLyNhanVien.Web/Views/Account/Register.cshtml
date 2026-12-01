@@ -1,0 +1,37 @@
+@model RegistrationForm
+@{ ViewData["Title"] = "Đăng ký ứng viên"; }
+<section class="surface account-panel" aria-labelledby="register-title">
+    <h1 id="register-title">Đăng ký ứng viên</h1>
+    <form class="account-form" asp-controller="Account" asp-action="Register" method="post">
+        <div asp-validation-summary="ModelOnly" class="field-error"></div>
+        <div class="field">
+            <label asp-for="FullName"></label>
+            <input asp-for="FullName" autocomplete="name" required maxlength="150" aria-describedby="name-error">
+            <span asp-validation-for="FullName" id="name-error" class="field-error"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Username"></label>
+            <input asp-for="Username" autocomplete="username" required minlength="3" maxlength="100" aria-describedby="username-help username-error">
+            <p id="username-help" class="field-help">Dùng chữ không dấu, chữ số, dấu chấm, gạch dưới hoặc gạch nối.</p>
+            <span asp-validation-for="Username" id="username-error" class="field-error"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Email"></label>
+            <input asp-for="Email" type="email" autocomplete="email" required maxlength="254" aria-describedby="email-error">
+            <span asp-validation-for="Email" id="email-error" class="field-error"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Password"></label>
+            <input asp-for="Password" type="password" autocomplete="new-password" required minlength="12" maxlength="128" aria-describedby="password-help password-error">
+            <p id="password-help" class="field-help">Dùng từ 12 đến 128 ký tự.</p>
+            <span asp-validation-for="Password" id="password-error" class="field-error"></span>
+        </div>
+        <div class="field">
+            <label asp-for="ConfirmPassword"></label>
+            <input asp-for="ConfirmPassword" type="password" autocomplete="new-password" required maxlength="128" aria-describedby="confirm-error">
+            <span asp-validation-for="ConfirmPassword" id="confirm-error" class="field-error"></span>
+        </div>
+        <button class="button" type="submit">Tạo tài khoản</button>
+    </form>
+    <p>Đã có tài khoản? <a href="/dang-nhap">Đăng nhập</a></p>
+</section>

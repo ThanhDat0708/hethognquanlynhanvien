@@ -1,0 +1,41 @@
+@{
+    var area = ViewData["Area"] as string;
+    var root = $"/ui/{area}";
+    var currentPath = Context.Request.Path;
+    var portalHome = area == "admin" ? "/quan-tri" : "/nhan-vien";
+}
+<aside class="sidebar" id="workspace-sidebar">
+    <partial name="_Brand" />
+    <div class="sidebar-group">
+        <p class="eyebrow">@ViewData["AreaName"]</p>
+        @if (ViewData["IsPortal"] is true)
+        {
+            <nav aria-label="Điều hướng khu vực">
+                <a href="@portalHome" aria-current="@(currentPath == portalHome ? "page" : null)">
+                    <span class="nav-icon nav-overview" aria-hidden="true"></span> Tổng quan
+                </a>
+                @if (area == "admin")
+                {
+                    <a href="/quan-tri/phong-ban" aria-current="@(currentPath.StartsWithSegments("/quan-tri/phong-ban") ? "page" : null)">Phòng ban</a>
+                    <a href="/quan-tri/chuc-vu" aria-current="@(currentPath.StartsWithSegments("/quan-tri/chuc-vu") ? "page" : null)">Chức vụ</a>
+                }
+                <a href="/tai-khoan/doi-mat-khau">Đổi mật khẩu</a>
+            </nav>
+        }
+        else
+        {
+            <nav aria-label="Điều hướng khu vực">
+                <a href="@root" aria-current="@(currentPath == root ? "page" : null)">
+                    <span class="nav-icon nav-overview" aria-hidden="true"></span> Tổng quan
+                </a>
+                <a href="@root/components" aria-current="@(currentPath == $"{root}/components" ? "page" : null)">
+                    <span class="nav-icon nav-components" aria-hidden="true"></span> Thành phần
+                </a>
+            </nav>
+        }
+    </div>
+    @if (ViewData["IsPortal"] is not true)
+    {
+        <p class="sidebar-note">Xem trước giao diện</p>
+    }
+</aside>
